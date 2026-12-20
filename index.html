@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>LogStream 50K — Virtualized Terminal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">⌁</div>
+        <div><h1>LogStream <span>50K</span></h1><p>REAL-TIME LOG INSPECTOR</p></div>
+      </div>
+      <div class="connection"><i></i><span>STREAM CONNECTED</span></div>
+    </header>
+
+    <section class="stats" aria-label="Live statistics">
+      <article class="stat"><span class="stat-label">TOTAL LOGS</span><strong id="totalLogs">50,000</strong><small>all received events</small></article>
+      <article class="stat"><span class="stat-label">FILTERED COUNT</span><strong id="filteredCount">50,000</strong><small>currently visible in view</small></article>
+      <article class="stat"><span class="stat-label">RENDERED DOM NODES</span><strong id="domNodes">0 / 60</strong><small>hard-capped virtual rows</small></article>
+      <article class="stat stat-live"><span class="stat-label">INGEST RATE</span><strong id="ingestRate">25 <em>logs/s</em></strong><small><b class="live-dot"></b> live stream</small></article>
+    </section>
+
+    <section class="toolbar" aria-label="Log controls">
+      <div class="filter-group">
+        <label for="levelFilter">LEVEL</label>
+        <select id="levelFilter">
+          <option value="ALL">All levels</option>
+          <option value="INFO">INFO</option>
+          <option value="WARN">WARN</option>
+          <option value="ERROR">ERROR</option>
+          <option value="DEBUG">DEBUG</option>
+        </select>
+      </div>
+      <div class="search-group">
+        <label for="searchInput">SEARCH LOGS</label>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search message, source, or ID…" autocomplete="off"><kbd>ENTER</kbd></div>
+        <span id="matchCount" class="match-count">0 matches</span>
+      </div>
+      <div class="actions">
+        <button id="prevMatch" class="button button-quiet" disabled>↑ Previous</button>
+        <button id="nextMatch" class="button button-quiet" disabled>↓ Next</button>
+        <button id="pauseBtn" class="button button-primary"><span>Ⅱ</span> Pause stream</button>
+      </div>
+    </section>
+
+    <section class="terminal-card">
+      <div class="terminal-head">
+        <div class="terminal-title"><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><b>production-api / stdout</b></div>
+        <div class="terminal-meta"><span id="streamState">STREAMING</span><span class="separator">·</span><span id="rowHeightLabel">28 PX ROWS</span></div>
+      </div>
+      <div class="column-head"><span>TIME</span><span>LEVEL</span><span>SOURCE</span><span>MESSAGE</span><span>SEQ</span></div>
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Virtualized log output">
+        <div id="spacer" class="spacer"><div id="rows" class="rows"></div></div>
+        <div id="emptyState" class="empty-state" hidden><strong>No logs found</strong><span>Try changing the level filter or search term.</span></div>
+      </div>
+      <button id="jumpLatest" class="jump-latest" hidden>↓ Jump to Latest</button>
+      <footer class="terminal-foot"><span><i class="foot-dot"></i> <span id="visibleRange">Rows 1–30</span></span><span>VIRTUAL WINDOW <b id="windowCount">0</b> / 60</span><span>SCROLL TO EXPLORE</span></footer>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <footer class="page-foot"><span>LOGSTREAM 50K <b>·</b> VANILLA JS</span><span>BUILT FOR HIGH-VOLUME OBSERVABILITY</span></footer>
+  </main>
+  <script src="generator.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
