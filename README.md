@@ -68,9 +68,7 @@ Filtering rebuilds `filteredIndices`, an array mapping each visible filtered pos
 - [ ] Resize the window and test browser zoom-out; `.log-row` count must stay at or below 60.
 - [ ] Check the browser console for errors.
 
-## Add evidence to your repository README
 
-Capture a screenshot of the running dashboard and save it as `screenshots/dashboard.png`, then add:
 
 ![alt text](image.png)
 ![alt text](image-1.png)
